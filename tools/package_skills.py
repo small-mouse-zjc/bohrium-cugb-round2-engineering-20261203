@@ -66,7 +66,7 @@ def main():
                 {'title':'Synthetic research question','seconds':60,'blocks':[{'type':'text','paragraphs':['A demonstration of editable content','No actual scientific claim is made']}],'notes':'Explain the interface.','sources':[{'file':'synthetic demonstration'}]},
                 {'title':'Synthetic comparison','seconds':60,'blocks':[{'type':'chart','kind':'bar','categories':['A','B'],'series':[{'name':'Example value','values':[1,2]}]}],'notes':'These are synthetic example values.','sources':[{'file':'synthetic demonstration'}]}]}}
         (ex/'example.json').write_text(json.dumps(example,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        files=[p for p in destination.rglob('*') if p.is_file()]
+        files=[p for p in destination.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc']
         assert len(files)<=50
         total=0
         for file in files:

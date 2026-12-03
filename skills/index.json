@@ -4,7 +4,7 @@
     "name": "source-linked-schematics",
     "title": "科研示意图生成与编辑",
     "files": 15,
-    "bytes": 82989,
+    "bytes": 82980,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/challenge-98e5a474"
   },
   {
@@ -12,7 +12,7 @@
     "name": "source-value-charts",
     "title": "科研数据图表生成与编辑",
     "files": 16,
-    "bytes": 82665,
+    "bytes": 82656,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/challenge-1bd90d8a"
   },
   {
@@ -20,7 +20,7 @@
     "name": "mechanism-pathways",
     "title": "生物机制图与通路图",
     "files": 15,
-    "bytes": 83112,
+    "bytes": 83103,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/challenge-83d4f050"
   },
   {
@@ -28,7 +28,7 @@
     "name": "apparatus-routes",
     "title": "实验装置与技术路线图",
     "files": 15,
-    "bytes": 83277,
+    "bytes": 83268,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/challenge-9034312d"
   },
   {
@@ -36,7 +36,7 @@
     "name": "evidence-graphical-abstract",
     "title": "Graphical Abstract（图形摘要）",
     "files": 15,
-    "bytes": 83125,
+    "bytes": 83116,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/graphical-abstract-7030fff2"
   },
   {
@@ -44,7 +44,7 @@
     "name": "paper-to-academic-slides",
     "title": "论文转学术 PPT",
     "files": 15,
-    "bytes": 83604,
+    "bytes": 83595,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/ppt-c7b80f0d"
   },
   {
@@ -52,7 +52,7 @@
     "name": "editable-academic-decks",
     "title": "学术 PPT 生成与编辑",
     "files": 15,
-    "bytes": 83498,
+    "bytes": 83489,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/ppt-6ad93034"
   },
   {
@@ -60,7 +60,7 @@
     "name": "research-talk-organization",
     "title": "学术汇报内容组织",
     "files": 15,
-    "bytes": 83648,
+    "bytes": 83639,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/challenge-20870c35"
   },
   {
@@ -68,7 +68,7 @@
     "name": "native-ppt-template-adaptation",
     "title": "学术 PPT 模板与格式适配",
     "files": 15,
-    "bytes": 83705,
+    "bytes": 83696,
     "github": "https://github.com/small-mouse-zjc/bohrium-cugb-round2-engineering-20261203/tree/main/skills/ppt-710fbc72"
   }
 ]
