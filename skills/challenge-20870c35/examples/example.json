@@ -1,0 +1,58 @@
+{
+  "type": "slides",
+  "name": "example",
+  "spec": {
+    "slide_count": 2,
+    "duration_minutes": 2,
+    "slides": [
+      {
+        "title": "Synthetic research question",
+        "seconds": 60,
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "A demonstration of editable content",
+              "No actual scientific claim is made"
+            ]
+          }
+        ],
+        "notes": "Explain the interface.",
+        "sources": [
+          {
+            "file": "synthetic demonstration"
+          }
+        ]
+      },
+      {
+        "title": "Synthetic comparison",
+        "seconds": 60,
+        "blocks": [
+          {
+            "type": "chart",
+            "kind": "bar",
+            "categories": [
+              "A",
+              "B"
+            ],
+            "series": [
+              {
+                "name": "Example value",
+                "values": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "notes": "These are synthetic example values.",
+        "sources": [
+          {
+            "file": "synthetic demonstration"
+          }
+        ]
+      }
+    ]
+  }
+}

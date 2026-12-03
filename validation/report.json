@@ -1,0 +1,169 @@
+{
+  "synthetic": true,
+  "official_hidden_cases_tested": false,
+  "tests": [
+    {
+      "name": "dynamic graphs",
+      "status": "passed",
+      "seconds": 11.735,
+      "detail": {
+        "variants": 8,
+        "sizes": [
+          [
+            2,
+            433.0,
+            495.75
+          ],
+          [
+            2,
+            478.0,
+            450.75
+          ],
+          [
+            5,
+            609.0,
+            780.0
+          ],
+          [
+            5,
+            836.0,
+            502.4
+          ],
+          [
+            9,
+            643.0,
+            1385.5
+          ],
+          [
+            9,
+            1582.0,
+            554.2
+          ],
+          [
+            14,
+            571.0,
+            1831.5
+          ],
+          [
+            14,
+            2200.984375,
+            489.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Chinese labels",
+      "status": "passed",
+      "seconds": 1.765,
+      "detail": {
+        "render": "graph-chinese/figure.png"
+      }
+    },
+    {
+      "name": "invalid inputs and contracts",
+      "status": "passed",
+      "seconds": 4.141,
+      "detail": {
+        "invalid_endpoint": "rejected",
+        "missing_contract": "partial",
+        "identity": "preserved"
+      }
+    },
+    {
+      "name": "data charts",
+      "status": "passed",
+      "seconds": 13.266,
+      "detail": {
+        "types": 5,
+        "source_cells": 6,
+        "transform": "verified",
+        "missing_values": "rejected without explicit policy"
+      }
+    },
+    {
+      "name": "real template switching",
+      "status": "passed",
+      "seconds": 39.812,
+      "detail": {
+        "templates": 2,
+        "pages_per_template": 3,
+        "geometry": "changed on all pages",
+        "themes": "inherited",
+        "preview": "LibreOffice export"
+      }
+    },
+    {
+      "name": "localized edits",
+      "status": "passed",
+      "seconds": 0.063,
+      "detail": {
+        "PPT_untouched_slides": "byte-identical XML",
+        "SVG_unrelated_entities": "unchanged",
+        "source_deck": "extracted"
+      }
+    },
+    {
+      "name": "text overflow",
+      "status": "passed",
+      "seconds": 1.343,
+      "detail": {
+        "oversized_text": "rejected, not truncated or shrunk below minimum"
+      }
+    },
+    {
+      "name": "independent package challenge-98e5a474",
+      "status": "passed",
+      "seconds": 1.313,
+      "exit_code": 0
+    },
+    {
+      "name": "independent package challenge-1bd90d8a",
+      "status": "passed",
+      "seconds": 1.937,
+      "exit_code": 0
+    },
+    {
+      "name": "independent package challenge-83d4f050",
+      "status": "passed",
+      "seconds": 1.297,
+      "exit_code": 0
+    },
+    {
+      "name": "independent package challenge-9034312d",
+      "status": "passed",
+      "seconds": 1.282,
+      "exit_code": 0
+    },
+    {
+      "name": "independent package graphical-abstract-7030fff2",
+      "status": "passed",
+      "seconds": 1.281,
+      "exit_code": 0
+    },
+    {
+      "name": "independent package ppt-c7b80f0d",
+      "status": "passed",
+      "seconds": 19.328,
+      "exit_code": 0
+    },
+    {
+      "name": "independent package ppt-6ad93034",
+      "status": "passed",
+      "seconds": 19.0,
+      "exit_code": 0
+    },
+    {
+      "name": "independent package challenge-20870c35",
+      "status": "passed",
+      "seconds": 19.141,
+      "exit_code": 0
+    },
+    {
+      "name": "independent package ppt-710fbc72",
+      "status": "passed",
+      "seconds": 19.093,
+      "exit_code": 0
+    }
+  ]
+}

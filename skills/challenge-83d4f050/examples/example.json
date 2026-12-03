@@ -1,0 +1,42 @@
+{
+  "type": "diagram",
+  "name": "example",
+  "dpi": 100,
+  "spec": {
+    "title": "Synthetic interface example",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "Input sample",
+        "sources": [
+          {
+            "file": "synthetic demonstration"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "label": "Measured response",
+        "sources": [
+          {
+            "file": "synthetic demonstration"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "ab",
+        "source": "a",
+        "target": "b",
+        "kind": "flow",
+        "label": "Measurement",
+        "sources": [
+          {
+            "file": "synthetic demonstration"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "python-pptx": "1.0.2",
+    "Pillow": "13.0.0",
+    "lxml": "6.1.1",
+    "matplotlib": "3.11.2",
+    "PyMuPDF": "2.2",
+    "jsonschema": "4.26.0"
+  },
+  "renderer": "LibreOffice 26.8.3.1"
+}

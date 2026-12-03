@@ -1,0 +1,16 @@
+{
+  "type": "chart",
+  "name": "example",
+  "spec": {
+    "data": "values.csv",
+    "kind": "line",
+    "mapping": {
+      "x": "time",
+      "y": "signal"
+    },
+    "title": "Synthetic chart",
+    "xlabel": "Time (s)",
+    "ylabel": "Signal (a.u.)",
+    "dpi": 100
+  }
+}

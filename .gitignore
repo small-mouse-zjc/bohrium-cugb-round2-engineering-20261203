@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+test-runs/
+dist/
+*.egg-info/
+.env
+*.zip
