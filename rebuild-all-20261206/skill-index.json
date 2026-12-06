@@ -1,0 +1,112 @@
+[
+  {
+    "folder": "01-scientific-schematic",
+    "title": "科研示意图生成与编辑",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "diagram.py",
+      "export_svg.py",
+      "edit_svg.py",
+      "finalize.py"
+    ]
+  },
+  {
+    "folder": "02-data-charts",
+    "title": "科研数据图表生成与编辑",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "charts.py",
+      "diagram.py",
+      "export_svg.py",
+      "edit_svg.py",
+      "finalize.py"
+    ]
+  },
+  {
+    "folder": "03-biological-pathway",
+    "title": "生物机制图与通路图",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "diagram.py",
+      "export_svg.py",
+      "edit_svg.py",
+      "finalize.py"
+    ]
+  },
+  {
+    "folder": "04-experimental-apparatus",
+    "title": "实验装置与技术路线图",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "diagram.py",
+      "export_svg.py",
+      "edit_svg.py",
+      "finalize.py"
+    ]
+  },
+  {
+    "folder": "05-graphical-abstract",
+    "title": "Graphical Abstract 图形摘要",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "diagram.py",
+      "charts.py",
+      "export_svg.py",
+      "edit_svg.py",
+      "finalize.py"
+    ]
+  },
+  {
+    "folder": "06-paper-to-ppt",
+    "title": "论文转学术 PPT",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "slides.py",
+      "render_slides.py",
+      "render_slides.ps1",
+      "finalize.py"
+    ]
+  },
+  {
+    "folder": "07-ppt-generate-edit",
+    "title": "学术 PPT 生成与编辑",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "slides.py",
+      "render_slides.py",
+      "render_slides.ps1",
+      "finalize.py"
+    ]
+  },
+  {
+    "folder": "08-report-structure",
+    "title": "学术汇报内容组织",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "slides.py",
+      "render_slides.py",
+      "render_slides.ps1",
+      "finalize.py"
+    ]
+  },
+  {
+    "folder": "09-template-adaptation",
+    "title": "学术 PPT 模板适配",
+    "scripts": [
+      "materials.py",
+      "source.py",
+      "slides.py",
+      "render_slides.py",
+      "render_slides.ps1",
+      "finalize.py"
+    ]
+  }
+]

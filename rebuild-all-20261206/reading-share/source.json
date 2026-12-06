@@ -1,0 +1,14 @@
+{
+  "title": "Attention Is All You Need",
+  "authors": "Ashish Vaswani et al.",
+  "source_url": "https://arxiv.org/pdf/1706.03762",
+  "version": "arXiv:1706.03762v7",
+  "pdf_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+  "pdf_pages": 15,
+  "used_pages": [
+    6,
+    7
+  ],
+  "extractor": "PyMuPDF",
+  "excerpt_sha256": "408cfb48ba2f2d4d409a44e924c75e90b5f95cc0069e20fdabf235b45371c182"
+}
