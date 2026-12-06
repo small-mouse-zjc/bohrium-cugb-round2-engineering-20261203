@@ -8,6 +8,7 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def guard(src):
     files=[p for p in src.rglob('*') if p.is_file() and not '__pycache__' in p.parts]
     if any(p.is_symlink() for p in src.rglob('*')):raise ValueError('Symlink in submission')
+    if any(p.suffix.lower() not in {'.md','.txt','.py','.json','.yaml','.yml','.toml','.csv','.tsv','.sh','.js','.ts','.r'} for p in files):raise ValueError('Unsupported Skill resource extension')
     if len(files)>50:raise ValueError('More than 50 files')
     if any(p.stat().st_size>500000 for p in files):raise ValueError('A text resource exceeds 500 kB')
     if sum(p.stat().st_size for p in files)>2000000:raise ValueError('Skill resources exceed 2 MB')

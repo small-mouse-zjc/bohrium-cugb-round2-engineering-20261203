@@ -1,12 +1,20 @@
 """Render the actual final PPTX through an Office application, then inspect PDF."""
-import argparse,json,os,shutil,subprocess,tempfile
+import argparse,base64,json,os,shutil,subprocess,tempfile
 from pathlib import Path
 import pymupdf as fitz
 def render(source,out):
     source=Path(source).resolve();out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
     if os.name=='nt':
-        script=Path(__file__).with_suffix('.ps1')
-        subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(script),'-InputPptx',str(source),'-OutputDir',str(out)],check=True,timeout=180)
+        command="""$ErrorActionPreference='Stop';$app=$null;$deck=$null
+try {
+  $app=New-Object -ComObject PowerPoint.Application
+  $deck=$app.Presentations.Open($env:SCIENCECRAFT_RENDER_SOURCE,0,0,0)
+  $deck.SaveAs((Join-Path $env:SCIENCECRAFT_RENDER_DEST 'presentation.pdf'),32)
+} finally {if($deck){$deck.Close()};if($app){$app.Quit()}}
+"""
+        encoded=base64.b64encode(command.encode('utf-16le')).decode('ascii')
+        env=dict(os.environ,SCIENCECRAFT_RENDER_SOURCE=str(source),SCIENCECRAFT_RENDER_DEST=str(out))
+        subprocess.run(['powershell','-NoProfile','-NonInteractive','-EncodedCommand',encoded],env=env,check=True,timeout=180)
         pdf=out/'presentation.pdf';renderer='Microsoft PowerPoint'
     else:
         exe=shutil.which('soffice') or shutil.which('libreoffice')

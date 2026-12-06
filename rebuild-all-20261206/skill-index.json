@@ -69,7 +69,6 @@
       "source.py",
       "slides.py",
       "render_slides.py",
-      "render_slides.ps1",
       "finalize.py"
     ]
   },
@@ -81,7 +80,6 @@
       "source.py",
       "slides.py",
       "render_slides.py",
-      "render_slides.ps1",
       "finalize.py"
     ]
   },
@@ -93,7 +91,6 @@
       "source.py",
       "slides.py",
       "render_slides.py",
-      "render_slides.ps1",
       "finalize.py"
     ]
   },
@@ -105,7 +102,6 @@
       "source.py",
       "slides.py",
       "render_slides.py",
-      "render_slides.ps1",
       "finalize.py"
     ]
   }
