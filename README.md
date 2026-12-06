@@ -1,5 +1,7 @@
 # ScienceCraft — Bohrium CUGB round 2
 
+Release 1.1 (2026-12-06) adds corrected numerical transforms/category mapping, explicit relation/port validation and physical export sizes. See [the revision record](docs/revision-20261206.md), including the correction from platform-only upload to the official Harbor submission route. Previous platform bundle readiness did not establish worker receipt.
+
 A fresh implementation of nine scientific figure and academic presentation skills. No previous competition answers, completed runs or legacy project files were used. Official hidden cases are not included. The examples and local tests are synthetic and do not establish a competition score or an improvement over the baseline agent.
 
 The scientific agent reads the actual source files and builds an evidence-linked semantic plan. ScienceCraft executes that plan: measured graph layout, reusable apparatus symbols and ports, explicit relation marks, source-value charts, real PowerPoint master/layout inheritance, source-preserving local edits, actual artifact rendering, and contract checks. Scientific interpretation remains the agent's responsibility; passing structural checks is not a claim of scientific validity.

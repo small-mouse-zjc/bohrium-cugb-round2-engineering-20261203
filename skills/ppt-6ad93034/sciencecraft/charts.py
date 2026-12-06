@@ -61,14 +61,17 @@ def render_chart(spec, target, base):
             grouped={}
             for row_number,row in enumerate(rows, start=2):
                 grouped.setdefault(str(row[group_key]) if group_key else '',[]).append((row_number,row))
+            global_categories=list(dict.fromkeys(str(row[x_key]) for row in rows))
             if kind=='heatmap':
-                matrix=np.array([[finite(row[col],col) for col in y_keys] for row in rows])
+                scale=finite(merged.get('scale',1),'scale')
+                offset=finite(merged.get('offset',0),'offset')
+                matrix=np.array([[finite(row[col],col)*scale+offset for col in y_keys] for row in rows])
                 image=axis.imshow(matrix,aspect='auto',cmap=merged.get('cmap','viridis'))
                 axis.set_xticks(range(len(y_keys)),y_keys,rotation=merged.get('rotation',30),ha='right')
                 axis.set_yticks(range(len(rows)),[str(row[x_key]) for row in rows])
                 fig.colorbar(image,ax=axis,label=merged.get('colorbar_label',''))
                 for r,row in enumerate(rows,2):
-                    for col in y_keys: provenance.append({'panel':index,'file':str(source),'sha256':digest(source),'row':r,'column':col,'raw':row[col],'plotted':finite(row[col],col)})
+                    for col in y_keys: provenance.append({'panel':index,'file':str(source),'sha256':digest(source),'row':r,'column':col,'raw':row[col],'plotted':finite(row[col],col)*scale+offset,'scale':scale,'offset':offset})
             else:
                 series_count=len(grouped)*len(y_keys)
                 series_index=0
@@ -94,13 +97,16 @@ def render_chart(spec, target, base):
                             xs.append(str(row[x_key]) if merged.get('categorical') or kind in ('bar','box') else finite(row[x_key],x_key))
                             ys.append(plotted)
                             if error_key:
-                                error=finite(row[error_key],error_key)*abs(scale)
-                                if error<0: raise ValueError('Error magnitudes must be nonnegative')
+                                raw_error=finite(row[error_key],error_key)
+                                if raw_error<0: raise ValueError('Error magnitudes must be nonnegative')
+                                error=raw_error*abs(scale)
                                 errs.append(error)
                             provenance.append({'panel':index,'file':str(source),'sha256':digest(source),'row':row_number,'column':y_key,
                                 'x_column':x_key,'x_raw':row[x_key],'raw':raw,'plotted':plotted if math.isfinite(plotted) else None,
                                 'scale':scale,'offset':offset,'error_column':error_key,'error_meaning':merged.get('error_meaning')})
                         label=' / '.join(v for v in (group,y_key) if v)
+                        if merged.get('yscale')=='log' and any(math.isfinite(v) and v<=0 for v in ys):
+                            raise ValueError('Log y axis requires strictly positive source-transformed values')
                         color=merged.get('colors',{}).get(label)
                         if kind=='line':
                             axis.errorbar(xs,ys,yerr=errs or None,label=label,marker=merged.get('marker','o'),color=color)
@@ -115,17 +121,21 @@ def render_chart(spec, target, base):
                             axis.bar(positions,ys,width,yerr=errs or None,label=label,color=color)
                             axis.set_xticks(range(len(categories)),categories)
                         elif kind=='box':
-                            categories=list(dict.fromkeys(xs))
+                            categories=[cat for cat in global_categories if cat in xs]
                             values=[[y for x,y in zip(xs,ys) if x==cat] for cat in categories]
-                            positions=np.arange(len(categories))+series_index/(series_count+1)
-                            axis.boxplot(values,positions=positions,widths=.7/series_count,patch_artist=True)
-                            axis.set_xticks(np.arange(len(categories)),categories)
+                            width=.75/series_count
+                            positions=[global_categories.index(cat)-.375+width*(series_index+.5) for cat in categories]
+                            artist=axis.boxplot(values,positions=positions,widths=width*.85,patch_artist=True)
+                            for box in artist['boxes']:
+                                if color: box.set_facecolor(color)
+                            if artist['boxes']: artist['boxes'][0].set_label(label)
+                            axis.set_xticks(np.arange(len(global_categories)),global_categories)
                         else: raise ValueError('Unsupported chart kind '+kind)
                         series_index+=1
             axis.set(title=merged.get('title',''),xlabel=merged.get('xlabel',x_key),ylabel=merged.get('ylabel',''))
             for name in ('xscale','yscale','xlim','ylim'):
                 if name in merged: getattr(axis,'set_'+name)(merged[name])
-            if kind not in ('heatmap','box') and merged.get('legend',True): axis.legend(frameon=False)
+            if kind!='heatmap' and merged.get('legend',True): axis.legend(frameon=False)
             axis.tick_params(axis='x',labelrotation=merged.get('rotation',0))
             axis.grid(merged.get('grid',True),alpha=.2)
         for axis in list(axes.flat)[len(panels):]: axis.remove()

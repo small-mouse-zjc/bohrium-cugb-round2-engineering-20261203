@@ -1,0 +1,13 @@
+PyMuPDF: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test_grouped_boxes_use_global_categories (__main__.RevisionTests.test_grouped_boxes_use_global_categories) ... ok
+test_heatmap_transform_matches_provenance (__main__.RevisionTests.test_heatmap_transform_matches_provenance) ... ok
+test_invalid_log_values_rejected (__main__.RevisionTests.test_invalid_log_values_rejected) ... ok
+test_negative_errors_rejected_even_at_zero_scale (__main__.RevisionTests.test_negative_errors_rejected_even_at_zero_scale) ... ok
+test_physical_export_size (__main__.RevisionTests.test_physical_export_size) ... ok
+test_unknown_port_and_relation_rejected (__main__.RevisionTests.test_unknown_port_and_relation_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.025s
+
+OK

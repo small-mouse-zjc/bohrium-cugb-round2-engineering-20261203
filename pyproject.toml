@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sciencecraft-round2"
-version = "1.0.0"
+version = "1.1.0"
 description = "Evidence-grounded scientific diagrams, charts and native template presentations"
 requires-python = ">=3.10"
 dynamic = ["dependencies"]

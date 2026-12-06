@@ -96,9 +96,6 @@ def validate_artifacts(directory):
 
 
 def build(plan_file,out,case_file=None):
-    from .diagrams import graph_svg,edit_svg
-    from .charts import render_chart
-    from .slides import build_deck,edit_deck,extract_deck
     from .render import svg_exports,office_pdf,tiff_export
     started=time.monotonic()
     plan=read_json(plan_file)
@@ -120,20 +117,26 @@ def build(plan_file,out,case_file=None):
         spec=read_json(source_path(base,job['spec_file'])) if job.get('spec_file') else job.get('spec',job)
         try:
             if kind in ('diagram','graphical-abstract','apparatus','pathway'):
+                from .diagrams import graph_svg
                 source=out/(name+'.svg')
                 graph_svg(spec,source)
-                svg_exports(source,job.get('dpi',200))
+                svg_exports(source,job.get('dpi',200),job.get('width_mm'),job.get('height_mm'))
                 if job.get('tiff'): tiff_export(source.with_suffix('.png'),source.with_suffix('.tiff'),job.get('dpi',300))
-            elif kind=='chart': render_chart(spec,out/name,base)
+            elif kind=='chart':
+                from .charts import render_chart
+                render_chart(spec,out/name,base)
             elif kind=='slides':
+                from .slides import build_deck
                 source=out/(name+'.pptx')
                 build_deck(spec,source,base)
                 office_pdf(source,out)
             elif kind=='edit-svg':
+                from .diagrams import edit_svg
                 source=out/(name+'.svg')
                 edit_svg(source_path(base,spec['source']),spec['operations'],source)
-                svg_exports(source)
+                svg_exports(source,job.get('dpi',200),job.get('width_mm'),job.get('height_mm'))
             elif kind=='edit-slides':
+                from .slides import edit_deck
                 source=out/(name+'.pptx')
                 edit_deck(source_path(base,spec['source']),spec['operations'],source)
                 office_pdf(source,out)

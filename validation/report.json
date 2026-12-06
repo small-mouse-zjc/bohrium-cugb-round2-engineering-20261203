@@ -5,7 +5,7 @@
     {
       "name": "dynamic graphs",
       "status": "passed",
-      "seconds": 11.735,
+      "seconds": 7.094,
       "detail": {
         "variants": 8,
         "sizes": [
@@ -55,7 +55,7 @@
     {
       "name": "Chinese labels",
       "status": "passed",
-      "seconds": 1.765,
+      "seconds": 1.188,
       "detail": {
         "render": "graph-chinese/figure.png"
       }
@@ -63,7 +63,7 @@
     {
       "name": "invalid inputs and contracts",
       "status": "passed",
-      "seconds": 4.141,
+      "seconds": 2.062,
       "detail": {
         "invalid_endpoint": "rejected",
         "missing_contract": "partial",
@@ -73,7 +73,7 @@
     {
       "name": "data charts",
       "status": "passed",
-      "seconds": 13.266,
+      "seconds": 11.453,
       "detail": {
         "types": 5,
         "source_cells": 6,
@@ -84,7 +84,7 @@
     {
       "name": "real template switching",
       "status": "passed",
-      "seconds": 39.812,
+      "seconds": 50.094,
       "detail": {
         "templates": 2,
         "pages_per_template": 3,
@@ -96,7 +96,7 @@
     {
       "name": "localized edits",
       "status": "passed",
-      "seconds": 0.063,
+      "seconds": 0.078,
       "detail": {
         "PPT_untouched_slides": "byte-identical XML",
         "SVG_unrelated_entities": "unchanged",
@@ -106,7 +106,7 @@
     {
       "name": "text overflow",
       "status": "passed",
-      "seconds": 1.343,
+      "seconds": 0.844,
       "detail": {
         "oversized_text": "rejected, not truncated or shrunk below minimum"
       }
@@ -114,55 +114,55 @@
     {
       "name": "independent package challenge-98e5a474",
       "status": "passed",
-      "seconds": 1.313,
+      "seconds": 0.906,
       "exit_code": 0
     },
     {
       "name": "independent package challenge-1bd90d8a",
       "status": "passed",
-      "seconds": 1.937,
+      "seconds": 2.031,
       "exit_code": 0
     },
     {
       "name": "independent package challenge-83d4f050",
       "status": "passed",
-      "seconds": 1.297,
+      "seconds": 0.86,
       "exit_code": 0
     },
     {
       "name": "independent package challenge-9034312d",
       "status": "passed",
-      "seconds": 1.282,
+      "seconds": 0.921,
       "exit_code": 0
     },
     {
       "name": "independent package graphical-abstract-7030fff2",
       "status": "passed",
-      "seconds": 1.281,
+      "seconds": 0.844,
       "exit_code": 0
     },
     {
       "name": "independent package ppt-c7b80f0d",
       "status": "passed",
-      "seconds": 19.328,
+      "seconds": 19.953,
       "exit_code": 0
     },
     {
       "name": "independent package ppt-6ad93034",
       "status": "passed",
-      "seconds": 19.0,
+      "seconds": 18.782,
       "exit_code": 0
     },
     {
       "name": "independent package challenge-20870c35",
       "status": "passed",
-      "seconds": 19.141,
+      "seconds": 17.609,
       "exit_code": 0
     },
     {
       "name": "independent package ppt-710fbc72",
       "status": "passed",
-      "seconds": 19.093,
+      "seconds": 16.984,
       "exit_code": 0
     }
   ]

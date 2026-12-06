@@ -8,6 +8,7 @@ import tempfile
 
 import fitz
 from PIL import Image
+from .common import write_json, finite
 
 
 def pdf_pages(source, directory, dpi=144):
@@ -22,7 +23,7 @@ def pdf_pages(source, directory, dpi=144):
     return outputs
 
 
-def svg_exports(source, dpi=200):
+def svg_exports(source, dpi=200, width_mm=None, height_mm=None):
     source = Path(source)
     pdf = source.with_suffix('.pdf')
     png = source.with_suffix('.png')
@@ -30,8 +31,26 @@ def svg_exports(source, dpi=200):
     with fitz.open(source) as svg:
         data = svg.convert_to_pdf()
     with fitz.open(stream=data, filetype='pdf') as document:
+        if width_mm is not None or height_mm is not None:
+            page=document[0]
+            aspect=page.rect.width/page.rect.height
+            w=finite(width_mm,'width_mm')*72/25.4 if width_mm is not None else finite(height_mm,'height_mm')*72/25.4*aspect
+            h=finite(height_mm,'height_mm')*72/25.4 if height_mm is not None else w/aspect
+            if w<=0 or h<=0: raise ValueError('Physical export dimensions must be positive')
+            resized=fitz.open()
+            output_page=resized.new_page(width=w,height=h)
+            output_page.show_pdf_page(output_page.rect,document,0,keep_proportion=True)
+            data=resized.tobytes()
+            resized.close()
+        else:
+            data=document.tobytes()
+    with fitz.open(stream=data,filetype='pdf') as document:
         document.save(pdf)
         document[0].get_pixmap(dpi=int(dpi), alpha=False).save(png)
+        page=document[0]
+        write_json(source.with_suffix('.export.json'),{'source':source.name,'width_mm':page.rect.width*25.4/72,
+            'height_mm':page.rect.height*25.4/72,'dpi':int(dpi),'color_space':'RGB',
+            'font_records':[list(v) for v in page.get_fonts(full=True)],'aspect_preserved':True})
     return [str(pdf), str(png)]
 
 

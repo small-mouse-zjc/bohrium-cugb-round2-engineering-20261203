@@ -1,6 +1,6 @@
 python-pptx>=1.0.2,<2
-Pillow>=10,<13
+Pillow>=10,<14
 lxml>=5,<7
 matplotlib>=3.8,<4
-PyMuPDF>=1.24,<2
+PyMuPDF>=1.24,<3
 jsonschema>=4.20,<5

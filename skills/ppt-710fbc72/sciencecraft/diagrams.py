@@ -67,6 +67,13 @@ def graph_svg(spec, target):
     background = style.get("background", "#ffffff")
     nodes = {node["id"]: node for node in spec["nodes"]}
     edges = spec.get("edges", [])
+    valid_relations={'flow','activation','inhibition','binding','association','contains','transport','information','uncertain'}
+    for edge in edges:
+        if edge.get('kind','flow') not in valid_relations:
+            raise ValueError('Unknown relation kind; specify its scientific meaning explicitly: '+str(edge.get('kind')))
+        for endpoint,port_key in [('source','source_port'),('target','target_port')]:
+            if edge.get(port_key) and edge[port_key] not in nodes[edge[endpoint]].get('ports',{}):
+                raise ValueError('Unknown named component port: '+str(edge[port_key]))
     if len({edge["id"] for edge in edges}) != len(edges):
         raise ValueError("Edge IDs must be unique")
     root = ET.Element("{"+NS+"}svg", nsmap={None:NS})
