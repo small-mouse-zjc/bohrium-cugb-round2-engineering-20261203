@@ -1,0 +1,47 @@
+[
+  {
+    "challenge_id": "challenge-98e5a474",
+    "folder": "01-scientific-schematic",
+    "title": "科研示意图生成与编辑"
+  },
+  {
+    "challenge_id": "challenge-1bd90d8a",
+    "folder": "02-source-data-charts",
+    "title": "科研数据图表生成与编辑"
+  },
+  {
+    "challenge_id": "challenge-83d4f050",
+    "folder": "03-biological-mechanism",
+    "title": "生物机制图与通路图"
+  },
+  {
+    "challenge_id": "challenge-9034312d",
+    "folder": "04-apparatus-and-route",
+    "title": "实验装置与技术路线图"
+  },
+  {
+    "challenge_id": "graphical-abstract-7030fff2",
+    "folder": "05-graphical-abstract",
+    "title": "Graphical Abstract 图形摘要"
+  },
+  {
+    "challenge_id": "ppt-c7b80f0d",
+    "folder": "06-paper-to-presentation",
+    "title": "论文转学术 PPT"
+  },
+  {
+    "challenge_id": "ppt-6ad93034",
+    "folder": "07-native-generation-editing",
+    "title": "学术 PPT 生成与编辑"
+  },
+  {
+    "challenge_id": "challenge-20870c35",
+    "folder": "08-audience-and-story",
+    "title": "学术汇报内容组织"
+  },
+  {
+    "challenge_id": "ppt-710fbc72",
+    "folder": "09-real-template-migration",
+    "title": "学术 PPT 模板与格式适配"
+  }
+]
